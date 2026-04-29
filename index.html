@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Care — Motherboard Repair Specialist | Faisalabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    display: ['"Space Grotesk"', 'sans-serif'],
+                    body: ['"DM Sans"', 'sans-serif'],
+                },
+                colors: {
+                    copper: { 100:'#FBEADD', 200:'#F5D0B5', 300:'#EDB085', 400:'#E8834A', 500:'#C45D2C', 600:'#A84B22', 700:'#8A3C1B' },
+                    forest: { 50:'#EDF5F0', 100:'#D0E6D8', 200:'#A3CCAE', 300:'#6FB083', 400:'#40916C', 500:'#2D6A4F', 600:'#1B4332', 700:'#143327', 800:'#0F261D' },
+                    sand: { 50:'#FDFCF9', 100:'#F8F7F3', 200:'#F0EFE8', 300:'#E5E3DA', 400:'#D1CEBF', 500:'#7A7A6E', 600:'#5A5A4E' }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        :root {
+            --bg:#F8F7F3; --fg:#1A1A18; --muted:#7A7A6E; --accent:#C45D2C;
+            --accent-h:#A84B22; --green:#2D6A4F; --green-h:#1B4332;
+            --card:#fff; --border:#E5E3DA;
+        }
+        *{box-sizing:border-box; margin:0;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'DM Sans',sans-serif;color:var(--fg);background:var(--bg);overflow-x:hidden;}
+
+        /* Blueprint grid background */
+        .bp-grid{
+            background-image:
+                linear-gradient(rgba(45,106,79,.05) 1px,transparent 1px),
+                linear-gradient(90deg,rgba(45,106,79,.05) 1px,transparent 1px);
+            background-size:48px 48px;
+        }
+
+        /* Scan line on hero image */
+        .scan-line{
+            position:absolute;left:0;width:100%;height:2px;
+            background:linear-gradient(90deg,transparent 0%,var(--accent) 50%,transparent 100%);
+            opacity:.7;
+            animation:scanMove 4s ease-in-out infinite;
+        }
+        @keyframes scanMove{
+            0%{top:5%;opacity:0}10%{opacity:.7}90%{opacity:.7}100%{top:95%;opacity:0}
+        }
+
+        /* Hero Glow */
+        .hero-image-glow-container {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-image-glow-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%; height: 120%;
+            background: radial-gradient(circle, rgba(196, 93, 44, 0.25) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+        .hero-img-isolated {
+            mix-blend-mode: multiply; /* Helps "remove" white background if present */
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+        }
+
+        /* Hero word stagger */
+        .hero-word{
+            display:inline-block;opacity:0;transform:translateY(50px) rotate(-2deg);
+            transition:all .6s cubic-bezier(.16,1,.3,1);
+        }
+        .hero-word.show{opacity:1;transform:translateY(0) rotate(0);}
+
+        /* Hero annotation lines */
+        .anno{position:relative;display:inline-flex;align-items:center;gap:8px;}
+        .anno::before{
+            content:'';position:absolute;left:0;top:50%;width:24px;height:1px;
+            background:var(--muted);
+        }
+        .anno span{margin-left:32px;white-space:nowrap;}
+
+        /* Horizontal services scroll */
+        .svc-scroll{
+            display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+            scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+            scrollbar-width:none;padding-bottom:8px;
+        }
+        .svc-scroll::-webkit-scrollbar{display:none;}
+        .svc-card{
+            scroll-snap-align:start;flex:0 0 82vw;max-width:440px;
+            background:var(--card);border:1px solid var(--border);border-radius:16px;
+            padding:32px 28px;position:relative;transition:transform .35s ease,box-shadow .35s ease;
+        }
+        @media(min-width:768px){.svc-card{flex:0 0 380px;}}
+        @media(min-width:1024px){.svc-card{flex:0 0 340px;}}
+        .svc-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px -12px rgba(0,0,0,.08);}
+        .svc-card .svc-num{
+            position:absolute;top:16px;right:20px;font-family:'Space Grotesk',sans-serif;
+            font-weight:700;font-size:12px;color:var(--border);letter-spacing:1px;
+        }
+
+        /* Scroll dots */
+        .svc-dot{
+            width:8px;height:8px;border-radius:50%;background:var(--border);
+            transition:all .3s ease;cursor:pointer;
+        }
+        .svc-dot.active{background:var(--accent);width:24px;border-radius:4px;}
+
+        /* Timeline */
+        .tl-line{
+            position:absolute;left:19px;top:0;bottom:0;width:2px;
+            background:linear-gradient(to bottom,var(--green),var(--accent));
+            opacity:.2;
+        }
+        @media(min-width:768px){.tl-line{left:50%;transform:translateX(-1px);}}
+        .tl-dot{
+            width:40px;height:40px;border-radius:50%;background:var(--card);
+            border:2px solid var(--green);display:flex;align-items:center;justify-content:center;
+            font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
+            color:var(--green);position:relative;z-index:2;flex-shrink:0;
+            transition:all .4s ease;
+        }
+        .tl-item:hover .tl-dot{background:var(--green);color:#fff;transform:scale(1.1);}
+        .tl-content{
+            background:var(--card);border:1px solid var(--border);border-radius:14px;
+            padding:24px;flex:1;transition:all .3s ease;
+        }
+        .tl-item:hover .tl-content{box-shadow:0 8px 32px -8px rgba(0,0,0,.06);}
+
+        /* FAQ */
+        .faq-btn{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+        .faq-btn:focus-visible{outline:2px solid var(--green);outline-offset:-2px;border-radius:14px;}
+        .faq-panel{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1);}
+        .faq-item.open .faq-panel{max-height:260px;}
+        .faq-item.open{background:var(--card);}
+        .faq-item.open .faq-chevron{transform:rotate(180deg); color: var(--accent);}
+        .faq-chevron{transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+
+        /* Reveal */
+        .rv{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1);}
+        .rv.vis{opacity:1;transform:translateY(0);}
+        .rv-l{opacity:0;transform:translateX(-40px);transition:all .7s cubic-bezier(.16,1,.3,1);}
+        .rv-l.vis{opacity:1;transform:translateX(0);}
+        .rv-r{opacity:0;transform:translateX(40px);transition:all .7s cubic-bezier(.16,1,.3,1);}
+        .rv-r.vis{opacity:1;transform:translateX(0);}
+
+        /* Header states */
+        .hdr-solid{background:rgba(248,247,243,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border);}
+
+        /* Mobile menu */
+        .mob-menu{transform:translateY(-100%);transition:transform .45s cubic-bezier(.16,1,.3,1);}
+        .mob-menu.open{transform:translateY(0);}
+
+        /* CTA button */
+        .btn-copper{
+            background:var(--accent);color:#fff;transition:all .25s ease;position:relative;overflow:hidden;
+        }
+        .btn-copper:hover{background:var(--accent-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(196,93,44,.3);}
+        .btn-copper:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+        .btn-green{
+            background:var(--green);color:#fff;transition:all .25s ease;
+        }
+        .btn-green:hover{background:var(--green-h);transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,106,79,.25);}
+        .btn-green:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+
+        .btn-ghost{
+            border:1.5px solid var(--border);color:var(--fg);transition:all .25s ease;background:transparent;
+        }
+        .btn-ghost:hover{border-color:var(--fg);background:var(--fg);color:var(--bg);}
+        .btn-ghost:focus-visible{outline:2px solid var(--fg);outline-offset:2px;}
+
+        /* WhatsApp float */
+        .wa-float{
+            position:fixed;bottom:24px;right:24px;z-index:900;width:56px;height:56px;
+            border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;
+            color:#fff;font-size:26px;box-shadow:0 4px 20px rgba(37,211,102,.35);
+            transition:all .3s ease;cursor:pointer;
+        }
+        .wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.45);}
+        .wa-float::after{
+            content:'';position:absolute;inset:-5px;border-radius:50%;
+            border:2px solid rgba(37,211,102,.3);animation:waPulse 2s ease-out infinite;
+        }
+        @keyframes waPulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.4);opacity:0}}
+
+        /* Brand items */
+        .brand-chip{
+            padding:10px 20px;border:1px solid var(--border);border-radius:10px;
+            font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
+            color:var(--muted);transition:all .25s ease;user-select:none;
+        }
+        .brand-chip:hover{border-color:var(--green);color:var(--green);background:rgba(45,106,79,.04);}
+
+        /* Toast */
+        .toast-box{
+            position:fixed;top:88px;right:20px;z-index:950;background:var(--card);
+            border:1px solid var(--border);border-radius:14px;padding:16px 20px;
+            display:flex;align-items:center;gap:12px;max-width:300px;
+            transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.16,1,.3,1);
+            box-shadow:0 8px 32px -8px rgba(0,0,0,.1);
+        }
+        .toast-box.show{transform:translateX(0);}
+
+        /* Stat counter */
+        .stat-val{font-variant-numeric:tabular-nums;}
+
+        /* Reduced motion */
+        @media(prefers-reduced-motion:reduce){
+            *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+            .hero-word{opacity:1;transform:none;}
+            .rv,.rv-l,.rv-r{opacity:1;transform:none;}
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar{width:6px;}
+        ::-webkit-scrollbar-track{background:var(--bg);}
+        ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+        ::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+    </style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="flex items-center justify-between h-[72px]">
+            <a href="#" class="flex items-center gap-2.5" aria-label="Laptop Care Home">
+                <div class="w-9 h-9 bg-forest-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-microchip text-white text-sm"></i>
+                </div>
+                <div class="leading-none">
+                    <div class="font-display font-bold text-[15px]">Laptop Care</div>
+                    <div class="text-[9px] font-medium text-forest-500 tracking-[.18em] uppercase mt-0.5">Motherboard Specialist</div>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+                <a href="#services" class="text-[13px] font-medium text-sand-500 hover:text-[#1A1A18] transition-colors">Services</a>
+                <a href="#expertise" class="text-[13px] font-medium text-sand-500 hover:text-[#1A1A18] transition-colors">Expertise</a>
+                <a href="#process" class="text-[13px] font-medium text-sand-500 hover:text-[#1A1A18] transition-colors">Process</a>
+                <a href="#faq" class="text-[13px] font-medium text-sand-500 hover:text-[#1A1A18] transition-colors">FAQ</a>
+                <a href="#contact" class="text-[13px] font-medium text-sand-500 hover:text-[#1A1A18] transition-colors">Contact</a>
+            </nav>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="tel:+923226342728" class="text-[13px] font-semibold text-forest-600 hover:text-forest-700 transition-colors">0322-6342728</a>
+                <a href="https://wa.me/923226342728?text=Hi%20Laptop%20Care%2C%20I%20need%20laptop%20repair%20service." class="btn-copper px-5 py-2.5 rounded-lg text-[13px] font-semibold flex items-center gap-2" target="_blank" rel="noopener">Get Diagnosis</a>
+            </div>
+            <button id="mobBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-sand-200 transition-colors" aria-label="Open menu">
+                <i class="fas fa-bars text-[17px]"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobMenu" class="mob-menu fixed inset-0 z-[60] bg-sand-50 pt-0">
+    <div class="flex items-center justify-between px-5 h-[72px] border-b border-sand-300">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 bg-forest-600 rounded-lg flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5-6.5 4.5 2-7L2 9h7z"/></svg></div>
+            <span class="font-display font-bold text-[15px]">Laptop Care</span>
+        </div>
+        <button id="mobClose" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-sand-200" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="flex flex-col px-5 py-6 gap-1">
+        <a href="#services" class="mob-link py-3.5 px-4 rounded-xl text-[15px] font-medium hover:bg-forest-50 hover:text-forest-600 transition-all">Services</a>
+        <a href="#expertise" class="mob-link py-3.5 px-4 rounded-xl text-[15px] font-medium hover:bg-forest-50 hover:text-forest-600 transition-all">Expertise</a>
+        <a href="#process" class="mob-link py-3.5 px-4 rounded-xl text-[15px] font-medium hover:bg-forest-50 hover:text-forest-600 transition-all">Process</a>
+        <a href="#faq" class="mob-link py-3.5 px-4 rounded-xl text-[15px] font-medium hover:bg-forest-50 hover:text-forest-600 transition-all">FAQ</a>
+        <a href="#contact" class="mob-link py-3.5 px-4 rounded-xl text-[15px] font-medium hover:bg-forest-50 hover:text-forest-600 transition-all">Contact</a>
+        <div class="mt-6 pt-6 border-t border-sand-300 flex flex-col gap-3">
+            <a href="tel:+923226342728" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-forest-200 text-forest-600 font-semibold text-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0322-6342728</a>
+            <a href="https://wa.me/923226342728?text=Hi%20Laptop%20Care%2C%20I%20need%20laptop%20repair%20service." class="btn-copper py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>WhatsApp Now</a>
+        </div>
+    </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="min-h-screen flex items-center bp-grid relative pt-[72px]">
+    <!-- Subtle grain overlay -->
+    <div class="absolute inset-0 opacity-[.03] pointer-events-none z-[1]" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:150px;"></div>
+
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8 w-full relative z-[2]">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            <!-- Left: Text -->
+            <div class="lg:col-span-7 xl:col-span-7">
+                <div class="mb-6 flex flex-wrap gap-4">
+                    <div class="anno text-[11px] font-medium text-sand-500 tracking-wider uppercase"><span>Est. 2016</span></div>
+                    <div class="anno text-[11px] font-medium text-sand-500 tracking-wider uppercase"><span>Rex City, FSD</span></div>
+                </div>
+
+                <h1 class="font-display leading-[.92] mb-7">
+                    <span class="hero-word block text-[clamp(2.4rem,6vw,4.8rem)] font-bold text-sand-600">We fix</span>
+                    <span class="hero-word block text-[clamp(2.4rem,6vw,4.8rem)] font-bold text-copper-500">mother-</span>
+                    <span class="hero-word block text-[clamp(2.4rem,6vw,4.8rem)] font-bold">boards.</span>
+                </h1>
+
+                <p class="hero-word text-[clamp(1rem,2vw,1.15rem)] text-sand-500 leading-relaxed max-w-lg mb-8" style="transition-delay:.5s;">
+                    While other shops tell you to replace the entire board, our engineers repair yours at component level. Chip-level diagnostics, BIOS programming, and hardware repair — right here in Faisalabad.
+                </p>
+
+                <div class="hero-word flex flex-wrap gap-3 mb-10" style="transition-delay:.7s;">
+                    <a href="https://wa.me/923226342728?text=Hi%20Laptop%20Care%2C%20I%20need%20laptop%20repair%20service." class="btn-copper px-6 py-3.5 rounded-xl text-[15px] font-semibold flex items-center gap-2" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp text-lg"></i> Free Diagnosis
+                    </a>
+                    <a href="tel:+923226342728" class="btn-ghost px-6 py-3.5 rounded-xl text-[15px] font-semibold flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-sm"></i> Call Now
+                    </a>
+                </div>
+
+                <!-- Stats row -->
+                <div class="hero-word flex flex-wrap gap-8 items-end" style="transition-delay:.9s;">
+                    <div>
+                        <div class="font-display text-[28px] font-bold leading-none stat-val" data-target="5000" data-suffix="+">0</div>
+                        <div class="text-[12px] text-sand-500 mt-1">Laptops repaired</div>
+                    </div>
+                    <div class="w-px h-8 bg-sand-300"></div>
+                    <div>
+                        <div class="font-display text-[28px] font-bold leading-none stat-val" data-target="8" data-suffix="+">0</div>
+                        <div class="text-[12px] text-sand-500 mt-1">Years experience</div>
+                    </div>
+                    <div class="w-px h-8 bg-sand-300"></div>
+                    <div>
+                        <div class="font-display text-[28px] font-bold leading-none">4.0 <i class="fas fa-star text-copper-400 text-[16px]"></i></div>
+                        <div class="text-[12px] text-sand-500 mt-1">Google rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Diagnostic card visual -->
+            <div class="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-[420px]">
+                    <!-- Main image with scan line -->
+                    <div class="hero-image-glow-container relative rounded-2xl overflow-hidden shadow-2xl shadow-forest-900/8 border border-sand-300 hero-image-glow hero-image-tilt">
+                        <img src="images/hero_new.png" alt="Laptop motherboard being repaired" class="hero-img-isolated w-full h-[320px] lg:h-[360px] object-cover" loading="eager">
+                        <div class="scan-line"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-900/10 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Overlay badge: Free Diagnosis -->
+                    <div class="absolute -top-6 -left-4 bg-white rounded-xl shadow-lg shadow-black/6 border border-sand-300 px-4 py-3 flex items-center gap-3 z-20">
+                        <div class="w-10 h-10 rounded-lg bg-copper-100 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm">Free Diagnosis</div>
+                            <div class="text-[11px] text-sand-500">Before every repair</div>
+                        </div>
+                    </div>
+                    <!-- Overlay badge: Warranty -->
+                    <div class="absolute -top-3 -right-3 bg-white rounded-xl shadow-lg shadow-black/6 border border-sand-300 px-4 py-3 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-forest-50 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm">Warranty</div>
+                            <div class="text-[11px] text-sand-500">On all services</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-sand-400 z-[2]">
+        <span class="text-[10px] tracking-[.2em] uppercase font-medium">Scroll</span>
+        <div class="w-[18px] h-[28px] rounded-full border-[1.5px] border-sand-400 flex items-start justify-center p-[3px]">
+            <div class="w-[3px] h-[6px] rounded-full bg-sand-400 animate-bounce"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SERVICES — HORIZONTAL SCROLL ============ -->
+<section id="services" class="py-24 lg:py-28 bg-sand-50">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 rv">
+            <div>
+                <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">What we do</div>
+                <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-[1.05]">Every repair,<br>handled.</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="svcPrev" class="w-10 h-10 rounded-lg border border-sand-300 flex items-center justify-center hover:bg-sand-200 transition-colors" aria-label="Previous service"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg></button>
+                <button id="svcNext" class="w-10 h-10 rounded-lg border border-sand-300 flex items-center justify-center hover:bg-sand-200 transition-colors" aria-label="Next service"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="svcScroll" class="svc-scroll px-5 lg:px-8">
+        <!-- Card 1: Hardware -->
+        <div class="svc-card">
+            <span class="svc-num">#001</span>
+            <div class="w-12 h-12 rounded-xl bg-forest-50 flex items-center justify-center mb-5 text-forest-600 text-lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 1 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <h3 class="font-display text-xl font-bold mb-2">Hardware Repair</h3>
+            <p class="text-sm text-sand-500 leading-relaxed mb-5">Screen, keyboard, hinge, charging port, speaker — every physical component fixed with precision.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">LCD / Display</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Hinge</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Charging Port</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Keyboard</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Speaker</span>
+            </div>
+            <div class="text-[11px] text-sand-400 font-medium">Turnaround: Same day</div>
+        </div>
+
+        <!-- Card 2: Motherboard (Featured) -->
+        <div class="svc-card" style="border-color:var(--green);background:linear-gradient(135deg,#EDF5F0 0%,#fff 60%);">
+            <span class="svc-num" style="color:var(--green);">#002</span>
+            <div class="inline-block text-[10px] font-bold uppercase tracking-wider bg-forest-600 text-white px-2.5 py-1 rounded-md mb-4">Specialty</div>
+            <div class="w-12 h-12 rounded-xl bg-forest-600 flex items-center justify-center mb-5 text-white text-lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10 4 4 0 0 1-4.3-8.7"/><path d="M15.3 8.7A10 10 0 0 0 2 12"/></svg></div>
+            <h3 class="font-display text-xl font-bold mb-2">Motherboard Repair</h3>
+            <p class="text-sm text-sand-500 leading-relaxed mb-5">Component-level repair by our Senior Electronics Engineer. We fix what other shops declare dead.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-[11px] font-medium bg-forest-100 text-forest-600 px-2.5 py-1 rounded-md">Chip-Level</span>
+                <span class="text-[11px] font-medium bg-forest-100 text-forest-600 px-2.5 py-1 rounded-md">Short Circuit</span>
+                <span class="text-[11px] font-medium bg-forest-100 text-forest-600 px-2.5 py-1 rounded-md">BGA Rework</span>
+                <span class="text-[11px] font-medium bg-forest-100 text-forest-600 px-2.5 py-1 rounded-md">MOSFET / IC</span>
+            </div>
+            <div class="text-[11px] text-forest-500 font-medium">Turnaround: 2–3 days</div>
+        </div>
+
+        <!-- Card 3: Software & BIOS -->
+        <div class="svc-card">
+            <span class="svc-num">#003</span>
+            <div class="w-12 h-12 rounded-xl bg-copper-100 flex items-center justify-center mb-5 text-copper-600 text-lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5-6.5 4.5 2-7L2 9h7z"/></svg></div>
+            <h3 class="font-display text-xl font-bold mb-2">Software & BIOS</h3>
+            <p class="text-sm text-sand-500 leading-relaxed mb-5">OS installation, BIOS chip programming, firmware updates, virus removal, and data recovery.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">BIOS Flash</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Windows / OS</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Data Recovery</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Virus Remove</span>
+            </div>
+            <div class="text-[11px] text-sand-400 font-medium">Turnaround: Same day</div>
+        </div>
+
+        <!-- Card 4: Upgrades -->
+        <div class="svc-card">
+            <span class="svc-num">#004</span>
+            <div class="w-12 h-12 rounded-xl bg-sand-100 flex items-center justify-center mb-5 text-sand-600 text-lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6-6 6 6M12 3v12M3 15h18a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg></div>
+            <h3 class="font-display text-xl font-bold mb-2">Upgrades & Accessories</h3>
+            <p class="text-sm text-sand-500 leading-relaxed mb-5">RAM upgrade, SSD installation, battery replacement, and quality laptop accessories at fair prices.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">RAM</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">SSD</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Battery</span>
+                <span class="text-[11px] font-medium bg-sand-100 text-sand-600 px-2.5 py-1 rounded-md">Adapters</span>
+            </div>
+            <div class="text-[11px] text-sand-400 font-medium">Turnaround: Same day</div>
+        </div>
+    </div>
+
+    <!-- Scroll dots -->
+    <div class="flex items-center justify-center gap-2 mt-6" id="svcDots">
+        <button class="svc-dot active" data-idx="0" aria-label="Service 1"></button>
+        <button class="svc-dot" data-idx="1" aria-label="Service 2"></button>
+        <button class="svc-dot" data-idx="2" aria-label="Service 3"></button>
+        <button class="svc-dot" data-idx="3" aria-label="Service 4"></button>
+    </div>
+</section>
+
+<!-- ============ EXPERTISE — DARK SECTION ============ -->
+<section id="expertise" class="py-24 lg:py-28 bg-forest-800 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[.04]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:36px 36px;"></div>
+    <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-forest-600/15 rounded-full blur-[100px]"></div>
+
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8 relative z-[2]">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div class="rv-l">
+                <div class="text-[11px] font-semibold text-copper-400 tracking-[.2em] uppercase mb-3">Core Expertise</div>
+                <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold text-white leading-[1.05] mb-6">
+                    Motherboards are<br>what we <span class="text-copper-400">know best</span>.
+                </h2>
+                <p class="text-forest-200 text-[15px] leading-relaxed mb-8 max-w-lg">
+                    Most repair shops replace the whole motherboard. We don't. Our Senior Electronics Engineer, M. Rizwan, performs micro-soldering and component-level repair that saves you significant cost — and your data.
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/5 border border-white/8 rounded-xl p-4 backdrop-blur-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-copper-400 mb-2 block"><path d="M13 2L3 14v7h18v-7z"/><path d="M13 5v7M9 9h8"/></svg>
+                        <div class="text-white font-semibold text-sm">Power Section</div>
+                        <div class="text-forest-300 text-[12px] mt-0.5">MOSFET, IC, capacitor</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/8 rounded-xl p-4 backdrop-blur-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-copper-400 mb-2 block"><path d="M7 12c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4 4 1.79 4 4zm10 0c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4 4 1.79 4 4zm10 0c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4 4 1.79 4 4z"/></svg>
+                        <div class="text-white font-semibold text-sm">Heat Recovery</div>
+                        <div class="text-forest-300 text-[12px] mt-0.5">GPU rework & thermal fix</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/8 rounded-xl p-4 backdrop-blur-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-copper-400 mb-2 block"><path d="M6 4v4m8-4v4m-8 2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
+                        <div class="text-white font-semibold text-sm">BIOS Programming</div>
+                        <div class="text-forest-300 text-[12px] mt-0.5">All brands & models</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/8 rounded-xl p-4 backdrop-blur-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-copper-400 mb-2 block"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <div class="text-white font-semibold text-sm">Short Circuit</div>
+                        <div class="text-forest-300 text-[12px] mt-0.5">Precision fault tracing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rv-r flex justify-center">
+                <div class="relative w-full max-w-[400px]">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl shadow-black/30 border border-white/10">
+                        <img src="https://picsum.photos/seed/soldering77/400/340.jpg" alt="Motherboard micro-soldering work" class="w-full h-[300px] lg:h-[340px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-forest-900/60 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-4 left-6 bg-white rounded-xl shadow-xl px-4 py-3 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-forest-100 flex items-center justify-center"><i class="fas fa-user-tie text-forest-700 text-sm"></i></div>
+                        <div>
+                            <div class="font-display font-bold text-sm">M. Rizwan</div>
+                            <div class="text-[11px] text-forest-600 font-medium">Senior Electronics Engineer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ACCESSORIES SECTION ============ -->
+<section id="accessories" class="py-24 lg:py-28 bg-sand-50">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 rv">
+            <div>
+                <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">Upgrade your gear</div>
+                <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-[1.05]">Premium Accessories.</h2>
+            </div>
+            <p class="text-sm text-sand-500 max-w-sm">We provide high-quality, genuine parts with installation and warranty included.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-3xl border border-sand-300 overflow-hidden rv group shadow-sm hover:shadow-xl transition-all duration-500" style="transition-delay: .1s;">
+                <div class="aspect-[4/3] overflow-hidden bg-sand-100">
+                    <img src="images/accessories.png" alt="NVMe SSD" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-bold text-lg mb-2">NVMe & SSD</h3>
+                    <p class="text-[13px] text-sand-500 mb-4 line-clamp-2">Supercharge your laptop speed with high-performance storage upgrades.</p>
+                    <div class="text-[10px] font-bold text-forest-600 uppercase tracking-widest bg-forest-50 inline-block px-2 py-1 rounded">Fastest Storage</div>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl border border-sand-300 overflow-hidden rv group shadow-sm hover:shadow-xl transition-all duration-500" style="transition-delay: .2s;">
+                <div class="aspect-[4/3] overflow-hidden bg-sand-100">
+                    <img src="images/accessories.png" alt="RAM Modules" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" style="object-position: center;">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-bold text-lg mb-2">DDR4 / DDR5 RAM</h3>
+                    <p class="text-[13px] text-sand-500 mb-4 line-clamp-2">Improve multitasking and eliminate lag with original memory modules.</p>
+                    <div class="text-[10px] font-bold text-copper-600 uppercase tracking-widest bg-copper-50 inline-block px-2 py-1 rounded">Original Memory</div>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl border border-sand-300 overflow-hidden rv group shadow-sm hover:shadow-xl transition-all duration-500" style="transition-delay: .3s;">
+                <div class="aspect-[4/3] overflow-hidden bg-sand-100">
+                    <img src="images/accessories.png" alt="Laptop Batteries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-bold text-lg mb-2">Original Batteries</h3>
+                    <p class="text-[13px] text-sand-500 mb-4 line-clamp-2">Restore portability with long-lasting genuine replacement batteries.</p>
+                    <div class="text-[10px] font-bold text-sand-600 uppercase tracking-widest bg-sand-100 inline-block px-2 py-1 rounded">6-Month Warranty</div>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl border border-sand-300 overflow-hidden rv group shadow-sm hover:shadow-xl transition-all duration-500" style="transition-delay: .4s;">
+                <div class="aspect-[4/3] overflow-hidden bg-sand-100">
+                    <img src="images/accessories.png" alt="Laptop Adapters" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-display font-bold text-lg mb-2">Adapters & Power</h3>
+                    <p class="text-[13px] text-sand-500 mb-4 line-clamp-2">High-quality chargers and power cables for all major laptop brands.</p>
+                    <div class="text-[10px] font-bold text-forest-600 uppercase tracking-widest bg-forest-50 inline-block px-2 py-1 rounded">Safe Power</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TRUST SECTION ============ -->
+<section class="py-24 lg:py-28 bg-sand-100">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 items-start">
+            <div class="rv-l">
+                <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">Why us</div>
+                <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold leading-[1.05] mb-6">
+                    What makes us<br>actually different.
+                </h2>
+                <p class="text-sand-500 text-[15px] leading-relaxed mb-8">
+                    We're not a shop that swaps parts until the problem goes away. Every repair starts with proper diagnosis, honest pricing, and ends with thorough testing.
+                </p>
+                <!-- Checklist style -->
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-forest-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></div>
+                        <div><span class="font-semibold text-sm">Free diagnosis</span><span class="text-sm text-sand-500"> — we identify the exact fault before quoting</span></div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-forest-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></div>
+                        <div><span class="font-semibold text-sm">Repair warranty</span><span class="text-sm text-sand-500"> — 1–6 months depending on repair type</span></div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-forest-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></div>
+                        <div><span class="font-semibold text-sm">Component-level repair</span><span class="text-sm text-sand-500"> — saves cost vs. full board replacement</span></div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-forest-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></div>
+                        <div><span class="font-semibold text-sm">Genuine parts only</span><span class="text-sm text-sand-500"> — no cheap clones that fail in weeks</span></div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-forest-500 text-white flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></div>
+                        <div><span class="font-semibold text-sm">Honest pricing</span><span class="text-sm text-sand-500"> — no hidden charges, no unnecessary repairs</span></div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: Social proof + image -->
+            <div class="rv-r space-y-6">
+                <div class="rounded-2xl overflow-hidden border border-sand-300">
+                    <img src="https://picsum.photos/seed/workshop88/600/320.jpg" alt="Laptop Care workshop in Rex City" class="w-full h-[260px] object-cover">
+                </div>
+                <!-- Review cards -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-xl border border-sand-300 p-5">
+                        <div class="flex gap-0.5 mb-2">
+                            <i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i>
+                        </div>
+                        <p class="text-sm text-sand-600 leading-relaxed mb-3">"Declared dead by two shops. Laptop Care repaired it at chip level. Saved my data and money."</p>
+                        <div class="font-semibold text-xs">Ahmed K. — Dell Latitude</div>
+                    </div>
+                    <div class="bg-white rounded-xl border border-sand-300 p-5">
+                        <div class="flex gap-0.5 mb-2">
+                            <i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i>
+                        </div>
+                        <p class="text-sm text-sand-600 leading-relaxed mb-3">"Only needed a BIOS reflash, not a new board like another shop quoted. Very honest."</p>
+                        <div class="font-semibold text-xs">Usman H. — HP ProBook</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-sand-300 p-5">
+                    <div class="flex gap-0.5 mb-2">
+                        <i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star text-copper-400 text-xs"></i><i class="fas fa-star-half-alt text-copper-400 text-xs"></i>
+                    </div>
+                    <p class="text-sm text-sand-600 leading-relaxed mb-3">"SSD upgrade + Windows install. Speed improved drastically. Fair pricing, clear explanation."</p>
+                    <div class="font-semibold text-xs">Sara M. — Asus VivoBook</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROCESS — VERTICAL TIMELINE ============ -->
+<section id="process" class="py-24 lg:py-28 bg-white">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="text-center mb-16 rv">
+            <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">How we work</div>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold">Four steps. No surprises.</h2>
+        </div>
+
+        <div class="relative max-w-2xl mx-auto">
+            <div class="tl-line"></div>
+
+            <!-- Step 1 -->
+            <div class="tl-item flex flex-col md:flex-row items-start gap-4 md:gap-8 mb-10 rv" style="transition-delay:.05s;">
+                <div class="tl-dot">1</div>
+                <div class="tl-content md:w-[calc(50%-48px)] md:text-right md:order-[-1]">
+                    <h3 class="font-display font-bold text-lg mb-1">Reach out</h3>
+                    <p class="text-sm text-sand-500 leading-relaxed">WhatsApp or call us. Tell us your laptop model and the problem you're facing.</p>
+                </div>
+                <div class="hidden md:block md:w-[calc(50%-48px)]"></div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="tl-item flex flex-col md:flex-row items-start gap-4 md:gap-8 mb-10 rv" style="transition-delay:.1s;">
+                <div class="tl-dot">2</div>
+                <div class="hidden md:block md:w-[calc(50%-48px)]"></div>
+                <div class="tl-content md:w-[calc(50%-48px)]">
+                    <h3 class="font-display font-bold text-lg mb-1">Free diagnosis</h3>
+                    <p class="text-sm text-sand-500 leading-relaxed">We inspect your laptop, find the exact fault, and give you an honest quote — no obligation.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="tl-item flex flex-col md:flex-row items-start gap-4 md:gap-8 mb-10 rv" style="transition-delay:.15s;">
+                <div class="tl-dot">3</div>
+                <div class="tl-content md:w-[calc(50%-48px)] md:text-right md:order-[-1]">
+                    <h3 class="font-display font-bold text-lg mb-1">Expert repair</h3>
+                    <p class="text-sm text-sand-500 leading-relaxed">Our engineers fix your laptop with precision — quality parts, proper tools, no shortcuts.</p>
+                </div>
+                <div class="hidden md:block md:w-[calc(50%-48px)]"></div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="tl-item flex flex-col md:flex-row items-start gap-4 md:gap-8 rv" style="transition-delay:.2s;">
+                <div class="tl-dot">4</div>
+                <div class="hidden md:block md:w-[calc(50%-48px)]"></div>
+                <div class="tl-content md:w-[calc(50%-48px)]">
+                    <h3 class="font-display font-bold text-lg mb-1">Test & collect</h3>
+                    <p class="text-sm text-sand-500 leading-relaxed">We test every function thoroughly before handing it back — with warranty documentation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="py-14 bg-sand-200/50 border-y border-sand-300">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <p class="text-center text-[11px] font-semibold text-sand-500 tracking-[.2em] uppercase mb-6 rv">We repair all major brands</p>
+        <div class="flex flex-wrap justify-center gap-3 rv">
+            <span class="brand-chip">Dell</span>
+            <span class="brand-chip">HP</span>
+            <span class="brand-chip">Lenovo</span>
+            <span class="brand-chip">Asus</span>
+            <span class="brand-chip">Acer</span>
+            <span class="brand-chip">Apple</span>
+            <span class="brand-chip">MSI</span>
+            <span class="brand-chip">Toshiba</span>
+            <span class="brand-chip">Sony Vaio</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24 lg:py-28 bg-sand-100">
+    <div class="max-w-[680px] mx-auto px-5 lg:px-8">
+        <div class="text-center mb-12 rv">
+            <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">Common questions</div>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.4rem)] font-bold">Before you visit.</h2>
+        </div>
+
+        <div class="space-y-2 rv" id="faqList">
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">What types of laptop repairs do you offer?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">We handle hardware repair (screen, keyboard, hinge, charging port), component-level motherboard repair, BIOS chip programming, software troubleshooting, OS installation, data recovery, RAM/SSD upgrades, and battery replacement. All major brands.</p>
+                </div>
+            </div>
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">Is the diagnosis really free?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">Yes, completely free with no obligation. We inspect your laptop, identify the exact problem, and tell you the repair cost. You only pay if you agree to proceed.</p>
+                </div>
+            </div>
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">How long does a repair take?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">Software issues, upgrades, and BIOS work: same day. Hardware repairs: 1–2 days. Complex motherboard component-level repair: 2–3 days depending on fault and parts availability.</p>
+                </div>
+            </div>
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">Do you use genuine parts?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">We use original or high-grade compatible components only. No cheap clone parts. We'd rather turn down a repair than compromise on part quality.</p>
+                </div>
+            </div>
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">Where are you located in Faisalabad?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">Shop #49, Basement 3rd Gallery, Rex City Road, Fateh Abad, Faisalabad. Rex City is the main IT market — well-known and easily accessible. WhatsApp us for directions if needed.</p>
+                </div>
+            </div>
+            <div class="faq-item rounded-xl border border-sand-300 bg-sand-50">
+                <button class="faq-btn" aria-expanded="false">
+                    <span class="font-semibold text-sm text-left pr-4">Do you provide warranty on repairs?</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-sand-400 text-xs faq-chevron flex-shrink-0"></i>
+                </button>
+                <div class="faq-panel">
+                    <p class="px-6 pb-5 text-sm text-sand-500 leading-relaxed">Yes. Component repairs: 1–3 months. Replacement parts: 3–6 months. Specific warranty details are provided before every repair — in writing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="py-20 lg:py-24 bg-white">
+    <div class="max-w-[900px] mx-auto px-5 lg:px-8 rv">
+        <div class="bg-forest-800 rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-[.04]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:28px 28px;"></div>
+            <div class="relative z-[2]">
+                <h2 class="font-display text-[clamp(1.6rem,4vw,2.6rem)] font-bold text-white mb-4 leading-tight">Laptop not working?<br>Don't guess. Get it diagnosed.</h2>
+                <p class="text-forest-200 text-[15px] max-w-md mx-auto mb-8">WhatsApp us your laptop model and problem. We respond within minutes — diagnosis is free.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="https://wa.me/923226342728?text=Hi%20Laptop%20Care%2C%20I%20need%20laptop%20repair%20service." class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white px-7 py-3.5 rounded-xl font-semibold text-[15px] transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/20" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg> WhatsApp Now
+                    </a>
+                    <a href="tel:+923226342728" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white px-7 py-3.5 rounded-xl font-semibold text-[15px] transition-all hover:bg-white/5">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0322-6342728
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-24 lg:py-28 bg-sand-50">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8">
+        <div class="text-center mb-14 rv">
+            <div class="text-[11px] font-semibold text-copper-500 tracking-[.2em] uppercase mb-2">Visit us</div>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold">Walk in or reach out.</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-8">
+            <!-- Info cards -->
+            <div class="lg:col-span-2 space-y-4 rv-l">
+                <div class="bg-white rounded-xl border border-sand-300 p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-forest-50 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div>
+                        <div class="font-display font-bold text-sm mb-1">Shop Address</div>
+                        <p class="text-[13px] text-sand-500 leading-relaxed">Shop #49, Basement 3rd Gallery, Rex City Road, Fateh Abad, Faisalabad 38000</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-sand-300 p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-forest-50 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <div>
+                        <div class="font-display font-bold text-sm mb-1">Phone / WhatsApp</div>
+                        <a href="tel:+923226342728" class="text-[13px] text-forest-600 hover:text-forest-700 font-semibold transition-colors">0322-6342728</a>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-sand-300 p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-forest-50 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                    <div>
+                        <div class="font-display font-bold text-sm mb-1">Working Hours</div>
+                        <p class="text-[13px] text-sand-500">Open until 9:30 AM, reopens 11:00 AM<br><span class="text-[11px] text-sand-400">Closed briefly between shifts</span></p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-sand-300 p-5 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-copper-100 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+                    <div>
+                        <div class="font-display font-bold text-sm mb-1">Our Team</div>
+                        <p class="text-[13px] text-sand-500"><span class="font-medium text-sand-600">M. Khubaib</span> — Owner & Manager<br><span class="font-medium text-sand-600">M. Rizwan</span> — Sr. Electronics Engineer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="lg:col-span-3 rv-r">
+                <div class="bg-white rounded-xl border border-sand-300 overflow-hidden h-full min-h-[380px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3398.5!2d73.07!3d31.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI1JzQ4LjAiTiA3M8KwMDQnMTIuMCJF!5e0!3m2!1sen!2s!4v1700000000000"
+                        width="100%" height="100%" style="border:0;min-height:380px;"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                        title="Laptop Care on Google Maps">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-forest-800 text-white">
+    <div class="max-w-[1360px] mx-auto px-5 lg:px-8 py-14">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="sm:col-span-2 lg:col-span-1">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="w-9 h-9 bg-forest-500 rounded-lg flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5-6.5 4.5 2-7L2 9h7z"/></svg></div>
+                    <span class="font-display font-bold">Laptop Care</span>
+                </div>
+                <p class="text-forest-300 text-sm leading-relaxed mb-4">Faisalabad's trusted laptop and motherboard repair specialists. Component-level repair, BIOS programming, and hardware upgrades since 2016.</p>
+                <div class="flex gap-2">
+                    <a href="https://wa.me/923226342728" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#25D366] flex items-center justify-center transition-all text-sm" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-blue-600 flex items-center justify-center transition-all text-sm" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-pink-600 flex items-center justify-center transition-all text-sm" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-display font-bold text-[11px] uppercase tracking-[.15em] text-forest-300 mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#services" class="text-sm text-forest-400 hover:text-white transition-colors">Services</a></li>
+                    <li><a href="#expertise" class="text-sm text-forest-400 hover:text-white transition-colors">Expertise</a></li>
+                    <li><a href="#process" class="text-sm text-forest-400 hover:text-white transition-colors">Process</a></li>
+                    <li><a href="#faq" class="text-sm text-forest-400 hover:text-white transition-colors">FAQ</a></li>
+                    <li><a href="#contact" class="text-sm text-forest-400 hover:text-white transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-display font-bold text-[11px] uppercase tracking-[.15em] text-forest-300 mb-4">Services</h4>
+                <ul class="space-y-2">
+                    <li><span class="text-sm text-forest-400">Motherboard Repair</span></li>
+                    <li><span class="text-sm text-forest-400">BIOS Programming</span></li>
+                    <li><span class="text-sm text-forest-400">Hardware Repair</span></li>
+                    <li><span class="text-sm text-forest-400">Software & OS</span></li>
+                    <li><span class="text-sm text-forest-400">Upgrades & Accessories</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-display font-bold text-[11px] uppercase tracking-[.15em] text-forest-300 mb-4">Contact</h4>
+                <ul class="space-y-2.5">
+                    <li class="flex items-start gap-2"><i class="fas fa-map-marker-alt text-forest-500 text-[10px] mt-1"></i><span class="text-sm text-forest-400">Shop #49, Basement 3rd Gallery, Rex City, Faisalabad</span></li>
+                    <li class="flex items-center gap-2"><i class="fas fa-phone-alt text-forest-500 text-[10px]"></i><a href="tel:+923226342728" class="text-sm text-forest-400 hover:text-white transition-colors">0322-6342728</a></li>
+                    <li class="flex items-center gap-2"><i class="fab fa-whatsapp text-forest-500 text-[10px]"></i><a href="https://wa.me/923226342728" class="text-sm text-forest-400 hover:text-white transition-colors" target="_blank" rel="noopener">WhatsApp Chat</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-white/10">
+        <div class="max-w-[1360px] mx-auto px-5 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p class="text-[11px] text-forest-500">&copy; 2025 Laptop Care. All rights reserved.</p>
+            <p class="text-[11px] text-forest-600">Expert Laptop & Motherboard Repair — Faisalabad</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/923226342728?text=Hi%20Laptop%20Care%2C%20I%20need%20laptop%20repair%20service." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Toast -->
+<div id="toastBox" class="toast-box" role="alert">
+    <div class="w-10 h-10 rounded-lg bg-forest-50 flex items-center justify-center flex-shrink-0"><i class="fas fa-headset text-forest-600"></i></div>
+    <div class="flex-1 min-w-0">
+        <div class="font-semibold text-sm">Need help?</div>
+        <div class="text-[11px] text-sand-500">Chat with us on WhatsApp</div>
+    </div>
+    <button id="toastClose" class="text-sand-400 hover:text-sand-600 flex-shrink-0 p-1" aria-label="Close"><i class="fas fa-times text-xs"></i></button>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    /* ============================
+       1. HEADER SCROLL EFFECT
+       ============================ */
+    var header = document.getElementById('siteHeader');
+    function onScroll() {
+        if (window.scrollY > 40) {
+            header.classList.add('hdr-solid');
+        } else {
+            header.classList.remove('hdr-solid');
+        }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // run once on load
+
+    /* ============================
+       2. MOBILE MENU
+       ============================ */
+    var mobMenu = document.getElementById('mobMenu');
+    var mobBtn = document.getElementById('mobBtn');
+    var mobClose = document.getElementById('mobClose');
+    var mobLinks = document.querySelectorAll('.mob-link');
+
+    function openMenu() {
+        mobMenu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+        mobMenu.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    mobBtn.addEventListener('click', openMenu);
+    mobClose.addEventListener('click', closeMenu);
+    for (var i = 0; i < mobLinks.length; i++) {
+        mobLinks[i].addEventListener('click', closeMenu);
+    }
+
+    /* ============================
+       3. HERO TEXT STAGGER
+       ============================ */
+    var heroWords = document.querySelectorAll('.hero-word');
+    function staggerHero() {
+        for (var i = 0; i < heroWords.length; i++) {
+            (function(idx) {
+                setTimeout(function() {
+                    heroWords[idx].classList.add('show');
+                }, 200 + idx * 140);
+            })(i);
+        }
+    }
+    // Run on load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', staggerHero);
+    } else {
+        staggerHero();
+    }
+
+    /* ============================
+       4. SCROLL REVEAL
+       ============================ */
+    var revealEls = document.querySelectorAll('.rv, .rv-l, .rv-r');
+    var revealObs = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+                entries[i].target.classList.add('vis');
+            }
+        }
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    for (var i = 0; i < revealEls.length; i++) {
+        revealObs.observe(revealEls[i]);
+    }
+
+    /* ============================
+       5. STAT COUNTERS
+       ============================ */
+    var statEls = document.querySelectorAll('.stat-val[data-target]');
+    var statsCounted = false;
+
+    var statObs = new IntersectionObserver(function(entries) {
+        if (entries[0].isIntersecting && !statsCounted) {
+            statsCounted = true;
+            for (var i = 0; i < statEls.length; i++) {
+                animateCounter(statEls[i]);
+            }
+        }
+    }, { threshold: 0.5 });
+
+    // Observe the first stat element (they're in a group)
+    if (statEls.length > 0) {
+        statObs.observe(statEls[0]);
+    }
+
+    function animateCounter(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1800;
+        var startTime = null;
+
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            // Ease out cubic
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = Math.floor(eased * target);
+            el.textContent = current.toLocaleString() + suffix;
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = target.toLocaleString() + suffix;
+            }
+        }
+        requestAnimationFrame(step);
+    }
+
+    /* ============================
+       6. SERVICES HORIZONTAL SCROLL
+       ============================ */
+    var svcScroll = document.getElementById('svcScroll');
+    var svcPrev = document.getElementById('svcPrev');
+    var svcNext = document.getElementById('svcNext');
+    var svcDots = document.querySelectorAll('.svc-dot');
+    var svcCards = svcScroll ? svcScroll.querySelectorAll('.svc-card') : [];
+
+    function getCardWidth() {
+        if (svcCards.length === 0) return 380;
+        var card = svcCards[0];
+        var style = window.getComputedStyle(svcScroll);
+        var gap = parseInt(style.gap, 10) || 24;
+        return card.offsetWidth + gap;
+    }
+
+    function updateDots() {
+        if (!svcScroll || svcCards.length === 0) return;
+        var scrollLeft = svcScroll.scrollLeft;
+        var cardW = getCardWidth();
+        var activeIdx = Math.round(scrollLeft / cardW);
+        activeIdx = Math.max(0, Math.min(activeIdx, svcCards.length - 1));
+
+        for (var i = 0; i < svcDots.length; i++) {
+            if (i === activeIdx) {
+                svcDots[i].classList.add('active');
+            } else {
+                svcDots[i].classList.remove('active');
+            }
+        }
+    }
+
+    if (svcPrev) {
+        svcPrev.addEventListener('click', function() {
+            svcScroll.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+        });
+    }
+    if (svcNext) {
+        svcNext.addEventListener('click', function() {
+            svcScroll.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+        });
+    }
+
+    for (var i = 0; i < svcDots.length; i++) {
+        svcDots[i].addEventListener('click', function() {
+            var idx = parseInt(this.getAttribute('data-idx'), 10);
+            var target = idx * getCardWidth();
+            svcScroll.scrollTo({ left: target, behavior: 'smooth' });
+        });
+    }
+
+    if (svcScroll) {
+        svcScroll.addEventListener('scroll', updateDots, { passive: true });
+        // Initial dot state
+        updateDots();
+    }
+
+    /* ============================
+       7. FAQ ACCORDION
+       ============================ */
+    var faqItems = document.querySelectorAll('.faq-item');
+    for (var i = 0; i < faqItems.length; i++) {
+        (function(item) {
+            var btn = item.querySelector('.faq-btn');
+            btn.addEventListener('click', function() {
+                var isOpen = item.classList.contains('open');
+
+                // Close all
+                for (var j = 0; j < faqItems.length; j++) {
+                    faqItems[j].classList.remove('open');
+                    faqItems[j].querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+                }
+
+                // Open clicked if it wasn't open
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        })(faqItems[i]);
+    }
+
+    /* ============================
+       8. SMOOTH SCROLL (anchor links)
+       ============================ */
+    var anchorLinks = document.querySelectorAll('a[href^="#"]');
+    for (var i = 0; i < anchorLinks.length; i++) {
+        anchorLinks[i].addEventListener('click', function(e) {
+            var href = this.getAttribute('href');
+            if (href === '#' || href.length < 2) return;
+            var target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                var offset = 80;
+                var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+        });
+    }
+
+    /* ============================
+       9. TOAST NOTIFICATION
+       ============================ */
+    var toastBox = document.getElementById('toastBox');
+    var toastClose = document.getElementById('toastClose');
+    var toastTimer = null;
+
+    function showToast() {
+        setTimeout(function() {
+            toastBox.classList.add('show');
+        }, 4000);
+        toastTimer = setTimeout(function() {
+            hideToast();
+        }, 12000);
+    }
+
+    function hideToast() {
+        toastBox.classList.remove('show');
+        if (toastTimer) {
+            clearTimeout(toastTimer);
+            toastTimer = null;
+        }
+    }
+
+    if (toastClose) {
+        toastClose.addEventListener('click', hideToast);
+    }
+
+    showToast();
+
+})();
+</script>
+
+</body>
+</html>
